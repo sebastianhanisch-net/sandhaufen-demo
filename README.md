@@ -1,6 +1,6 @@
 # Sandhaufen: Lawinen und Gruppe – Streamlit-Demo
 
-**[→ Demo live ausprobieren](https://sebastianhanisch-sandhaufen-demo.streamlit.app/)** (noch nicht deployt; Repo: `github.com/sebastianhanisch-net/sandhaufen-demo`, App: `sebastianhanisch-sandhaufen-demo`)
+**[→ Demo live ausprobieren](https://sebastianhanisch-sandhaufen-demo.streamlit.app/)** (Repo: `github.com/sebastianhanisch-net/sandhaufen-demo`)
 
 Stück 6 von 8 der Linie **Zellularautomaten** in der „Konzepte“-Reihe für die Website „Sebastian Hanisch – Operations Research und Machine Learning“ (Feld `dynamik`). Vorgänger ist der Waldbrand (Stück 5): dort stellt man
 einen Parameter ein (die Kante 5 → 6 heißt `fix`), im Sandhaufen gibt es für die Dichte keinen Regler, die Körner kommen von außen und der Haufen findet seine mittlere Körnerzahl je Zelle selbst; Experiment 6 misst, wie weit.
