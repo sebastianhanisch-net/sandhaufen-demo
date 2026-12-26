@@ -115,7 +115,7 @@ with st.expander("So funktioniert der Sandhaufen", expanded=True):
    Randzellen geben (je eins je Kante zur Senke); der Zustand ist rekurrent genau dann, wenn danach jede Zelle genau einmal kippt.
 5. **Stationär** heißt: nach dem Einschwingen. Das Einschwingen verkürzt die **Sammelzugabe** (viele Körner auf einmal; nach der abelschen Eigenschaft dasselbe wie Einzelzugabe).
 6. **Was exakt ist und was gemessen:** exakt sind Reihenfolge-Unabhängigkeit (Satz), Gruppe, Zahl der rekurrenten Zustände und das **Mittel** der Kippzahl. Die **Verteilung** (der schwere Tail) ist eine Messung,
-   hier mit Anpassungstest. Literaturaussagen sind als solche gekennzeichnet („aus der Literatur, Zusammenfassung gelesen“, nicht am Original geprüft).
+   hier mit Anpassungstest. Die Quellen der Aussagen aus der Literatur stehen unter **🚧 Wo die Annahmen enden**.
         """
     )
 
@@ -174,8 +174,8 @@ with st.expander("Torus ohne Senke: Messungen (eingefroren, 4 × 4)"):
         f"mit mindestens 32 Körnern **{zf['ab_32']['enden']} von {zf['ab_32']['faelle']}**.\n"
         "* **Gestreute Körner** (je 400 Versuche, nur Fälle mit einer Zelle ab 4): " + "; ".join(
             f"Summe {k}: {v['enden_nie']} von {v['mit_instabiler_zelle']} enden nie" for k, v in tor["gestreut"].items()) + ".\n\n"
-        "„Endet nie“ ist hier bewiesen, wo ein Zustand wiederkehrt (die Rechnung ist deterministisch) oder wo mehr als 48 Körner (3 je Zelle) im Gitter liegen. Dass unter 32 Körnern das Kippen **immer** endet, ist aus der "
-        "Literatur über Chip-Firing erinnert (Stufe G, nicht gelesen, am Original zu prüfen); hier ist es nur an den genannten Fällen gemessen."
+        "„Endet nie“ ist hier bewiesen, wo ein Zustand wiederkehrt (die Rechnung ist deterministisch) oder wo mehr als 48 Körner (3 je Zelle) im Gitter liegen. Dass unter 32 Körnern (weniger als die 32 Kanten) das Kippen **immer** endet und über 48 nie, ist ein Satz von "
+        "Björner, Lovász und Shor (1991; zitiert nach Agrawal u. a., arXiv:2501.06675)."
     )
 
 # ============================================================================= Experiment 2
@@ -268,6 +268,8 @@ if e5.quelle == "eingefroren":
         "95 %-Punkt von D": st.column_config.NumberColumn(format="%.4f"), "Bootstrap-p": st.column_config.NumberColumn(format="%.3f"),
         "gebinnte Steigung": st.column_config.NumberColumn(format="%.2f")})
 zeige(ev.zusammenfassung_e5(TAB))
+st.caption("Feste Fenster und die Schwelle p < 0,05 sind eine Setzung dieser Demo: Clauset, Shalizi und Newman schätzen die untere Grenze aus den Daten und verwerfen schon ab p ≤ 0,1. "
+           "Damit wären bei L = 256 auf s = 10 bis 10 000 zwei der drei Läufe verworfen (p = 0,055 und 0,095).")
 with st.expander("Warum nicht einfach die feste Schwelle des KS-Tests? (Falle)"):
     r128 = T.lauf(128, 1)["fenster"]["10-10000"]
     st.markdown(
@@ -316,16 +318,16 @@ st.markdown(
 | **Standardregel** (je ein Korn an alle vier Nachbarn) | Geht ein Korn an einen schon instabilen Nachbarn verloren (Gegenregel), hängt der Endzustand von der Reihenfolge ab. | Experiment 2 (3 × 3: 929 von 4 608 Fällen, für diese Definition der Gegenregel) |
 | **Schwelle 4, vierer Nachbarschaft** | Andere Schwellen und Nachbarschaften sind nicht gemessen. | – |
 | **Ein Korn je Schritt, gleichverteilte Zelle** | Zugabe während einer Lawine und andere Verteilungen der Zugabestelle sind nicht gemessen. | – |
-| **Gitter bis 256 × 256** | Der Bereich, in dem ein Potenzgesetz nicht verworfen wird, wächst in diesen Messungen mit L (drei Gitter, je drei Zufalls-Seeds); ein L = 512 ist nicht gemessen. | Experiment 5 |
+| **Gitter bis 256 × 256** | Auf s = 10 bis 10 000 wird das Potenzgesetz bei L = 64 und 128 verworfen, bei L = 256 nicht (p < 0,05). Ohne Verwerfung in allen drei Läufen bleiben bei L = 64 zwei, bei L = 128 eines und bei L = 256 vier der fünf Fenster; ein L = 512 ist nicht gemessen. | Experiment 5 |
 | **Unabhängige Lawinen im Anpassungstest** | Aufeinanderfolgende Lawinen sind nicht unabhängig; geprüft ist das nicht. | Experiment 5 |
-| **Modell, nicht Sand** | Aussagen über echte Sandhaufen, Lawinen, Waldbrände, Erdbeben oder Staus folgen aus keinem Experiment hier. Bei Reishaufen hängt es von der Kornform ab, ob Potenzgesetze auftreten (Frette u. a. 1996, über eine Zusammenfassung gelesen). | – |
+| **Modell, nicht Sand** | Aussagen über echte Sandhaufen, Lawinen, Waldbrände, Erdbeben oder Staus folgen aus keinem Experiment hier. Ob echte körnige Stoffe selbstorganisierte Kritikalität zeigen, scheint von der Kornform abzuhängen; Haufen aus langkörnigem Reis zeigen sie (Frette u. a. 1996, zitiert nach Dhar). | – |
 """
 )
 st.markdown(
     """
-**Aus der Literatur, nicht nachgeprüft (Lesestufen aus der Quellenliste der Reihe: K = Kurzfassung, S = Suchtreffer, G = Gedächtnis; am Original prüfen):** die abelsche Eigenschaft und die Gruppenstruktur (Dhar 1990, K),
-der Matrix-Baum-Satz (Lehrbuch), die mittlere Dichte 17/8 = 2,125 für L → ∞ (Priezzhev 1994; Caracciolo, Sportiello; S), die Endlichkeit der Lawinen im 2D-Sandhaufen (Bou-Rabee, Kurzfassung gelesen, K), die Chip-Firing-Schranken
-auf Graphen ohne Senke (G) und die Maximum-Likelihood-Anpassung mit Anpassungstest (Clauset, Shalizi, Newman 2009, K). Alles andere ist in dieser Demo selbst nachgerechnet.
+**Aus der Literatur.** Abelsche Eigenschaft, Gruppe, Burning und Matrix-Baum-Satz: Dhar, *Studying Self-Organized Criticality with Exactly Solved Models* (arXiv:cond-mat/9909009) und Holroyd u. a.,
+*Chip-Firing and Rotor-Routing on Directed Graphs* (arXiv:0801.3306). Mittlere Dichte 17/8 = 2,125 für L → ∞ (bewiesen): Poghosyan, Priezzhev, Ruelle (arXiv:1106.5453). Anpassung von Potenzgesetzen: Clauset, Shalizi,
+Newman (arXiv:0706.1062). Kippen ohne Senke: Björner, Lovász, Shor 1991 (zitiert nach Agrawal u. a., arXiv:2501.06675). Die Zahlen der Experimente sind in dieser Demo selbst gerechnet.
 """
 )
 
@@ -358,20 +360,6 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
-**Lesehilfe.** Gegeben sind ein $L \times L$-Gitter, Körnerzahlen $z_v \ge 0$ je Zelle $v$ und die Nachbarschaftsmatrix $A$ (Eintrag 1, wenn zwei Zellen Nachbarn sind). Gesucht sind der stabile
-Endzustand einer Lawine, ihre Größe und die Eigenschaften der Menge der rekurrenten Zustände.
-
-| Symbol | Bedeutung |
-|---|---|
-| $z$ | Zustand: Körner je Zelle (Vektor mit $L^2$ Einträgen) |
-| $u_v$ | Odometer: Zahl der Kippungen der Zelle $v$ in einer Lawine |
-| $s$ | Größe der Lawine: $s = \sum_v u_v$ |
-| $A$ | Nachbarschaftsmatrix des Gitters (offener Rand) |
-| $\Delta$ | die Matrix $4I - A$ (Laplace-Matrix mit Senke) |
-| $\mathcal R$ | Menge der rekurrenten Zustände |
-| $\tau(G)$ | Zahl der Spannbäume des Graphen $G$ |
-| $a$, $D$ | Exponent und Kolmogorov-Smirnov-Abstand der Anpassung |
-
 **Kippregel.** Kippt jede Zelle $v$ genau $u_v$-mal, so gilt für den Zustand danach:
 $$ z' = z - \Delta\, u . $$
 Eine Lawine nach Zugabe von $a$ Körnern ($a_v$ Körner auf Zelle $v$) endet mit dem kleinsten legalen $u \ge 0$, für das $z + a - \Delta u$ stabil ist ($z'_v \le 3$ für alle $v$); nach der abelschen Eigenschaft hängt $u$ nicht von der Reihenfolge der Kippungen ab.
@@ -382,7 +370,7 @@ wobei $G_{L+1}$ der Gittergraph mit $(L+1) \times (L+1)$ Knoten ist (Matrix-Baum
 
 **Burning (Dhar).** Sei $\beta_v$ die Zahl der Kanten der Zelle $v$ zur Senke. Ein stabiler Zustand $c$ ist rekurrent genau dann, wenn beim Stabilisieren von $c + \beta$ jede Zelle genau einmal kippt.
 
-**Mittlere Kippzahl je Korn (stationär).** Im stationären Zustand ändert sich der Zustand im Mittel nicht, $\mathbb E[z' - z] = 0$, und ein Korn auf eine gleichverteilt gezogene Zelle hat $\mathbb E[a] = \mathbf 1 / L^2$. Aus der Kippregel folgt $\Delta\, \mathbb E[u] = \mathbf 1 / L^2$ und damit
+**Mittlere Kippzahl je Korn (stationär).** Mit einem zugegebenen Korn ist der neue Zustand $z' = z + a - \Delta u$ ($a$ hat eine Eins an der getroffenen Zelle). Im stationären Zustand ändert sich der Zustand im Mittel nicht, $\mathbb E[z' - z] = 0$, und ein Korn auf eine gleichverteilt gezogene Zelle hat $\mathbb E[a] = \mathbf 1 / L^2$. Daraus folgt $\Delta\, \mathbb E[u] = \mathbf 1 / L^2$ und damit
 $$ \mathbb E[s] = \frac{1}{L^2}\, \mathbf 1^{\top} \Delta^{-1} \mathbf 1 . $$
 Für große $L$ wächst das wie $c\,(L+1)^4 / L^2$ mit $c \approx 0{,}0351$ (Näherung, nicht exakt). Das Mittel ist exakt; die Verteilung von $s$ (ein schwerer Tail) ist es nicht.
 
@@ -392,8 +380,8 @@ $a$ maximiert die Likelihood, und der Abstand zur empirischen Verteilungsfunktio
 $$ D = \max_s \bigl| F_n(s) - F_a(s) \bigr| . $$
 Das $p$ des parametrischen Bootstraps ist der Anteil der Ziehungen ($n$ Werte aus dem angepassten Modell, $a$ neu angepasst, $D$ neu gemessen) mit $D$ mindestens so groß wie beobachtet, gerechnet als $(1 + \#\{D^{*} \ge D\}) / (B + 1)$.
 
-**Literatur** (nur über Zusammenfassungen gelesen, am Original zu prüfen): Bak, Tang, Wiesenfeld, Phys. Rev. Lett. 1987 (Modell); Dhar, Phys. Rev. Lett. 1990 und Physica A 263, 1999 (Gruppe, Burning);
-Clauset, Shalizi, Newman, SIAM Review 51, 2009 (Anpassung von Potenzgesetzen).
+**Literatur.** Bak, Tang, Wiesenfeld, Phys. Rev. Lett. 1987 (Modell) und Dhar, Phys. Rev. Lett. 1990 (abelsches Modell), beide zitiert nach Holroyd u. a. (arXiv:0801.3306: abelsche Eigenschaft Lemma 2.2, Burning Lemma 4.1);
+Dhar, arXiv:cond-mat/9909009 (Gruppe, Burning, Spannbäume); Clauset, Shalizi, Newman, arXiv:0706.1062 (Anpassung von Potenzgesetzen).
         """
     )
 

@@ -8,10 +8,10 @@ Vehikel ist der **Abelian Sandpile** (Schwelle 4, vierer Nachbarschaft, offener 
 
 ## Warum dieses Problem
 
-Ein Haufen aus Körnern auf einem Gitter, ein Korn nach dem anderen: manchmal passiert nichts, manchmal kippt eine Lawine durch das ganze Gitter. Dieses Modell wird oft als Beispiel für „Selbstorganisation“ und für Potenzgesetze genannt.
+Ein Haufen aus Körnern auf einem Gitter, ein Korn nach dem anderen: manchmal passiert nichts, manchmal kippt eine Lawine durch das ganze Gitter. Dieses Modell wird oft als Beispiel für „selbstorganisierte Kritikalität“ und für Potenzgesetze genannt.
 **Kernfrage der Demo:** Was an ihm ist exakt nachrechenbar, und was lässt sich nur messen? Die Antwort teilt die Seite in zwei Hälften. **Exakt** (und hier nachgerechnet) sind die Unabhängigkeit des Endzustands von der Kippreihenfolge
 (Satz von Dhar; hier an kleinen Fällen geprüft, nicht bewiesen), die Zahl der rekurrenten Zustände (eine Determinante, gleich einer Spannbaumzahl), die Gruppenstruktur und das **Mittel** der Lawinengröße. **Nur gemessen** ist die **Verteilung**
-der Lawinengrößen: Ein Anpassungstest (parametrischer Bootstrap) verwirft das Potenzgesetz auf s = 10 bis 10 000 bei L = 64 und L = 128 und verwirft es bei L = 256 nicht; das belegt keinen festen Exponenten.
+der Lawinengrößen: Ein Anpassungstest (parametrischer Bootstrap) verwirft das Potenzgesetz auf s = 10 bis 10 000 bei L = 64 und L = 128 und verwirft es bei L = 256 nicht (Schwelle p < 0,05; mit der bei Clauset, Shalizi und Newman vorgeschlagenen Schwelle 0,1 wären auch bei L = 256 zwei der drei Läufe verworfen); das belegt keinen festen Exponenten.
 
 ## Befunde und Korrekturen gegenüber dem Plan
 
@@ -74,7 +74,7 @@ Weiter: 4 × 4: 557 568 000 von 4 294 967 296; 5 × 5: 32 565 539 635 200; 6 × 
 
 („Werte 2 und 3“: 512 Zustände × 9 Zugabestellen = 4 608 Fälle; die **929 von 4 608** der Gegenregel zeigen, dass die Prüfung kein zahnloser Test ist.)
 
-**Torus 4 × 4 ohne Senke:** Maximalzustand + 1 Korn (49 Körner): endet nie, ein Zustand kehrt nach 5 Runden wieder (Periode 2). Zufallszustand + 1 Korn mit einer instabilen Zelle (400 Fälle): unter 32 Körnern endeten **349 von 349**, ab 32 Körnern 36 von 51. Gestreute Körner (je 400 Versuche, nur Fälle mit einer Zelle ab 4): 24 Körner 0 von 291 enden nie, 32 Körner 25 von 389, 40 Körner 395 von 400, 48 Körner 400 von 400. „Endet nie“ ist nur bewiesen, wo ein Zustand wiederkehrt oder mehr als 48 Körner im Gitter liegen. Dass unter 32 Körnern das Kippen immer endet, ist Literatur (Chip-Firing, aus dem Gedächtnis) und hier nur an diesen Fällen gemessen.
+**Torus 4 × 4 ohne Senke:** Maximalzustand + 1 Korn (49 Körner): endet nie, ein Zustand kehrt nach 5 Runden wieder (Periode 2). Zufallszustand + 1 Korn mit einer instabilen Zelle (400 Fälle): unter 32 Körnern endeten **349 von 349**, ab 32 Körnern 36 von 51. Gestreute Körner (je 400 Versuche, nur Fälle mit einer Zelle ab 4): 24 Körner 0 von 291 enden nie, 32 Körner 25 von 389, 40 Körner 395 von 400, 48 Körner 400 von 400. „Endet nie“ ist nur bewiesen, wo ein Zustand wiederkehrt oder mehr als 48 Körner im Gitter liegen. Dass unter 32 Körnern (weniger als die 32 Kanten) das Kippen immer endet und über 48 Körnern (2 · 32 − 16) nie, ist ein Satz von Björner, Lovász und Shor (1991; zitiert nach Agrawal u. a., arXiv:2501.06675); dazwischen hängt es von der Verteilung der Körner ab.
 
 **Mittlere Kippzahl je Korn, stationär** (exakt gegen gemessen, Standardfehler aus 10 Blöcken; Einzelzugabe nach 12 Körnern je Zelle Einschwingen; jede Messung liegt innerhalb von 3 Standardfehlern des exakten Werts; 2 × 2: 1/2, 3 × 3: 59/72, aufgezählt über alle rekurrenten Zustände):
 
@@ -92,7 +92,7 @@ Weiter: 4 × 4: 557 568 000 von 4 294 967 296; 5 × 5: 32 565 539 635 200; 6 × 
 
 Die Näherungsform c·(L+1)⁴/L² mit c = 0,0351 gibt nur die Form wieder (Näherung, nicht exakt). Das Mittel ist exakt; die Verteilung ist es nicht.
 
-**Dichte** (Zeitmittel, 10 Blöcke): 2,046 (L = 16), 2,085 (32), 2,103 (64), 2,114 (128, Mittel der drei Läufe), 2,119 (256, Mittel der drei Läufe); sie **steigt mit L** (Standardfehler aus 10 Blöcken: 0,0015 bei L = 16, höchstens 0,0005 je Lauf bei L = 128 und 256; die drei Läufe liegen bei L = 128 zwischen 2,113 und 2,114, bei L = 256 zwischen 2,119 und 2,120). Die Literatur nennt 17/8 = 2,125 für L → ∞ (Zusammenfassung gelesen, nicht am Original geprüft); die Demo bestimmt diesen Grenzwert nicht. Einzelaufnahmen nach 6 Körnern je Zelle aus den Startdichten 0, 1,5 und 3 liegen bei L = 64 zwischen 2,096 und 2,112, bei L = 32 zwischen 2,077 und 2,122, bei L = 16 zwischen 2,0 und 2,098: nur als Band.
+**Dichte** (Zeitmittel, 10 Blöcke): 2,046 (L = 16), 2,085 (32), 2,103 (64), 2,114 (128, Mittel der drei Läufe), 2,119 (256, Mittel der drei Läufe); sie **steigt mit L** (Standardfehler aus 10 Blöcken: 0,0015 bei L = 16, höchstens 0,0005 je Lauf bei L = 128 und 256; die drei Läufe liegen bei L = 128 zwischen 2,113 und 2,114, bei L = 256 zwischen 2,119 und 2,120). Für das unendliche Quadratgitter ist die mittlere Höhe bewiesen 25/8 bei Höhen 1 bis 4, also 17/8 = 2,125 bei 0 bis 3 Körnern (Poghosyan, Priezzhev, Ruelle, arXiv:1106.5453); die Demo bestimmt diesen Grenzwert nicht. Einzelaufnahmen nach 6 Körnern je Zelle aus den Startdichten 0, 1,5 und 3 liegen bei L = 64 zwischen 2,096 und 2,112, bei L = 32 zwischen 2,077 und 2,122, bei L = 16 zwischen 2,0 und 2,098: nur als Band.
 
 **Lawinenverteilung** (Fenster s = 10 bis 10 000, abgeschnittene diskrete Potenzverteilung, parametrischer Bootstrap mit 1 000 Ziehungen, p < 0,05 heißt verworfen; „Lawinen“ = Körner mit s > 0; Unabhängigkeit der Lawinen angenommen, nicht geprüft):
 
@@ -134,15 +134,17 @@ Die feste Schwelle ist also zu milde, weil a aus denselben Daten stammt; bei L =
 Der Exponent hängt vom Fenster und von L ab; ein einzelner Exponent wird nirgends genannt. Bei L = 64 wird das Potenzgesetz in den Fenstern 10 bis 1 000, 1 000 bis 10 000 und 10 bis 10 000 in allen Läufen verworfen, in 10 bis 100 und 100 bis 1 000 in keinem;
 bei L = 256 in einem von fünf Fenstern in einem Lauf (1 000 bis 10 000, p = 0,021). Das heißt nicht, dass bei L = 256 ein Potenzgesetz gilt, nur dass der Test es hier nicht verwirft. Jedes p stammt aus 1 000 Ziehungen und ist bei fünf Fenstern und drei Läufen je Gitter nicht für mehrfaches Testen korrigiert.
 
+**Abweichungen von Clauset, Shalizi und Newman** (arXiv:0706.1062): Dort wird die untere Grenze aus den Daten geschätzt, die Verteilung hat keine obere Grenze, und das Potenzgesetz gilt schon bei p ≤ 0,1 als verworfen. Hier stehen feste Fenster mit oberer Grenze und die Schwelle p < 0,05. Mit p ≤ 0,1 wäre bei L = 256 auf s = 10 bis 10 000 in 2 von 3 Läufen verworfen (p = 0,055 und 0,095) und auf 10 bis 1 000 in 1 von 3, bei L = 128 auf 100 bis 1 000 in 1 von 3 (statt 0).
+
 ## Ehrliche Grenzen
 
 * **Offener Rand, Schwelle 4, vierer Nachbarschaft, ein Korn je Schritt an eine gleichverteilte Zelle.** Andere Schwellen und Nachbarschaften, Zugabe während einer Lawine und andere Verteilungen der Zugabestelle sind nicht gemessen.
-* **Gitter bis 256 × 256.** Der Bereich, in dem das Potenzgesetz nicht verworfen wird, wächst in diesen Messungen mit L (drei Gittergrößen, je drei Zufalls-Seeds; die Zahl der Lawinen im Fenster sinkt dabei von rund 27 900 auf rund 10 300); als Gesetz ist das nicht belegt, und L = 512 und größer ist nicht gemessen. „Nicht verworfen“ bei L = 256 ist kein Beleg für ein Potenzgesetz und nicht für einen festen Exponenten (zwei der drei p liegen unter 0,1).
+* **Gitter bis 256 × 256.** Auf dem größten Fenster (s = 10 bis 10 000) wird das Potenzgesetz bei L = 64 und 128 in allen drei Läufen verworfen, bei L = 256 in keinem (die Zahl der Lawinen im Fenster sinkt dabei von rund 27 900 auf rund 10 300). Über alle Fenster wächst der nicht verworfene Bereich nicht gleichmäßig mit L: In keinem Lauf verworfen sind bei L = 64 zwei, bei L = 128 eines und bei L = 256 vier der fünf Fenster. L = 512 und größer ist nicht gemessen. „Nicht verworfen“ bei L = 256 ist kein Beleg für ein Potenzgesetz und nicht für einen festen Exponenten (zwei der drei p liegen unter 0,1).
 * **Unabhängigkeit der Lawinen** im Anpassungstest ist angenommen; aufeinanderfolgende Lawinen sind nicht unabhängig, geprüft ist das nicht.
-* **Satz von Dhar** (Reihenfolge-Unabhängigkeit) ist hier an kleinen Fällen **geprüft, nicht bewiesen**; ebenso die Gruppenstruktur (elementweise nur für 2 × 2 und 3 × 3, sonst über die Smith-Normalform).
-* **Rekurrenz-Anteil** nur bis L = 6 gerechnet; die Dichte für L → ∞ ist nicht bestimmt (Literatur: 17/8, nicht am Original geprüft); Torus nur 4 × 4.
-* **Modell, nicht Sand:** Aussagen über echte Sandhaufen, Lawinen, Waldbrände, Erdbeben oder Staus folgen aus keinem Experiment hier. Bei Reishaufen hängt es von der Kornform ab, ob Potenzgesetze auftreten (Frette u. a. 1996, über eine Zusammenfassung gelesen).
-* **Literaturaussagen** (Dhar 1990; Matrix-Baum-Satz; Priezzhev 1994; Bou-Rabee; Chip-Firing-Schranken; Clauset, Shalizi, Newman 2009) sind als solche gekennzeichnet und nicht am Original geprüft.
+* **Satz von Dhar** (Reihenfolge-Unabhängigkeit; Beweis bei Holroyd u. a., Lemma 2.2) ist hier an kleinen Fällen **geprüft, nicht bewiesen**; ebenso die Gruppenstruktur (elementweise nur für 2 × 2 und 3 × 3, sonst über die Smith-Normalform).
+* **Rekurrenz-Anteil** nur bis L = 6 gerechnet; die Demo bestimmt die Dichte für L → ∞ nicht (bewiesen ist 17/8, siehe Befunde zur Dichte); Torus nur 4 × 4.
+* **Modell, nicht Sand:** Aussagen über echte Sandhaufen, Lawinen, Waldbrände, Erdbeben oder Staus folgen aus keinem Experiment hier. Ob echte körnige Stoffe selbstorganisierte Kritikalität zeigen, scheint von der Kornform abzuhängen; Haufen aus langkörnigem Reis zeigen sie (Frette u. a. 1996, zitiert nach Dhar, arXiv:cond-mat/9909009).
+* **Literatur.** Gelesen: Dhar, „Studying Self-Organized Criticality with Exactly Solved Models“ (arXiv:cond-mat/9909009); Holroyd u. a., „Chip-Firing and Rotor-Routing on Directed Graphs“ (arXiv:0801.3306: abelsche Eigenschaft, Burning, Matrix-Baum-Satz); Poghosyan, Priezzhev, Ruelle (arXiv:1106.5453); Clauset, Shalizi, Newman (arXiv:0706.1062); die Sätze zum Chip-Firing in Agrawal u. a. (arXiv:2501.06675). Bak, Tang, Wiesenfeld 1987, Dhar 1990, Frette u. a. 1996 und Björner, Lovász, Shor 1991 sind nur nach diesen Arbeiten zitiert.
 * Idee, Modell, Code und Erklärtexte sind KI-gestützt entstanden; die Prüfung ist automatisiert, dazu Stichproben.
 
 ## Verifikation

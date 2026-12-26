@@ -85,7 +85,7 @@ def spannbaeume_aufzaehlen(K_):
 
 def test_spannbaeume_des_gitters_kirchhoff_gegen_aufzaehlung_und_gegen_rekurrente_zustaende():
     assert spannbaeume_aufzaehlen(3) == G.spannbaumzahl_gitter(3) == 192 == G.zahl_rekurrenter_zustaende(2)
-    # bekannte Folge der Spannbaumzahlen quadratischer Gitter (aus der Literatur erinnert, hier nur als Gegenprobe): 1, 192, 100352, 557568000
+    # Spannbaumzahlen des n x n-Gitters nach OEIS A007341 (n = 2, 4, 5), nur als Gegenprobe
     assert [G.spannbaumzahl_gitter(k) for k in (2, 4, 5)] == [4, 100352, 557568000]
     for L in range(2, 7):
         assert G.spannbaumzahl_gitter(L + 1) == G.zahl_rekurrenter_zustaende(L)

@@ -171,6 +171,15 @@ def test_readme_kernzahlen_stehen_in_der_datei():
     assert t["maximalzustand_plus_1"]["koerner"] == 49 and not t["maximalzustand_plus_1"]["endet"]
     anteil = TAB["rekurrent"]["stichprobe"]["6"]["anteil_exakt"]
     assert 1 - anteil == pytest.approx(0.9958, abs=1e-4) and "99,6 %" in README
+    p_werte = {L: {k: [r["fenster"][k]["p"] for r in T.laeufe(L)] for k in C.E5_FENSTER} for L in (64, 128, 256)}
+    ohne_verwerfung = {L: sum(all(p >= C.E5_P_VERWORFEN for p in ps) for ps in w.values()) for L, w in p_werte.items()}
+    assert ohne_verwerfung == {64: 2, 128: 1, 256: 4}
+    assert "bei L = 64 zwei, bei L = 128 eines und bei L = 256 vier der fünf Fenster" in README
+    # Schwelle von Clauset, Shalizi, Newman (p <= 0,1 verwirft) gegen die Schwelle der Demo (p < 0,05)
+    clauset = {(L, k): sum(p <= 0.1 for p in ps) for L, w in p_werte.items() for k, ps in w.items()}
+    demo = {(L, k): sum(p < C.E5_P_VERWORFEN for p in ps) for L, w in p_werte.items() for k, ps in w.items()}
+    assert {key: (demo[key], clauset[key]) for key in demo if demo[key] != clauset[key]} == {(128, "100-1000"): (0, 1), (256, "10-1000"): (0, 1), (256, "10-10000"): (0, 2)}
+    assert [ev.de(p, 3) for p in p_werte[256]["10-10000"][:2]] == ["0,055", "0,095"] and "(p = 0,055 und 0,095)" in README
 
 
 def test_zahl_der_tests_in_der_readme_stimmt_mit_der_suite():
